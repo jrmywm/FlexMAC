@@ -1,0 +1,13 @@
+read_liberty -lib -overwrite /work/build/table_study/map/library_pruned.lib;
+read_verilog rtl/flexmac_product.v rtl/flexmac_baselines.v rtl/flexmac_int8x2.v rtl/digits_pixel_quantizer.v rtl/flexmac_adaptive.v;
+read_verilog -lib rtl/digits_model_rom.v rtl/digits_residual_rom.v;
+chparam -set FORCE_INT8 0 -set INT8_LANES 1 -set PRODUCT_IMPL 0 flexmac_adaptive;
+synth -top flexmac_adaptive -flatten -noabc;
+expose -evert -sep __ t:digits_model_rom t:digits_residual_rom t:digits_residual_bias;
+dfflibmap -liberty /work/build/table_study/map/library_pruned.lib;
+abc -liberty /work/build/table_study/map/library_pruned.lib -D 10000 -constr /work/build/table_study/map/abc.constr;
+opt_clean -purge;
+check -assert;
+rename flexmac_adaptive flexmac_mapped;
+write_json /work/build/table_study/map/adaptive_shared_external.json;
+write_verilog -noattr -noexpr /work/build/table_study/map/adaptive_shared_external.v

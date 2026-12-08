@@ -1,0 +1,38 @@
+{
+  "w8a5_rtl_all_images": {
+    "frames": 1797,
+    "source_sha256": {
+      "rtl/digits_model_rom.v": "341e18b39b3116beda1583d5867ecbedf688abe9ddd64e58b7663498d1c250fd",
+      "rtl/digits_bias_w8a5.v": "e851da0504daacd7cf201e51831a18cb5888583496df29c2c5a1fb46b2183b7a",
+      "rtl/flexmac_w8a5x4_scorepipe.v": "af83b7cb12031a969c7db341a382699e9bb555a5e33dc688c89583f299d5f245",
+      "tests/tb_w8a5.v": "b0abae71d6dbd4488b630c733418686e765ed132eb99e0f11e90bda6dc3ee46f"
+    }
+  },
+  "heldout_rtl_replay": {
+    "compact_refine": {
+      "frames": 360,
+      "fallbacks": 236,
+      "mean_cycles_no_gaps": 338.2055555555556,
+      "worst_cycles_no_gaps": 560
+    },
+    "int8x4_scorepipe": {
+      "frames": 360,
+      "fallbacks": 0,
+      "mean_cycles_no_gaps": 234.0,
+      "worst_cycles_no_gaps": 234
+    },
+    "adaptive_shared": {
+      "frames": 360,
+      "fallbacks": 18,
+      "mean_cycles_no_gaps": 426.0,
+      "worst_cycles_no_gaps": 1034
+    },
+    "int8x2_adaptive_two_lane": {
+      "frames": 360,
+      "fallbacks": 0,
+      "mean_cycles_no_gaps": 384.0,
+      "worst_cycles_no_gaps": 384
+    }
+  },
+  "scope": "RTL simulation (Icarus). Held-out benches are the frozen ones, run from staged fixture roots."
+}

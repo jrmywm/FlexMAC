@@ -1,0 +1,188 @@
+{
+  "status": "offline model study; RTL and mapped results are produced separately",
+  "w8a5": {
+    "definition": "activation p-8 in [-8,8] (exact, 5-bit signed) times frozen INT8 weights; bias requantized at scale (1/8)*w8_scale",
+    "bias": [
+      -344,
+      301,
+      156,
+      -473,
+      1891,
+      -316,
+      -691,
+      603,
+      -56,
+      -1071
+    ],
+    "score_magnitude_bound": 14099,
+    "score_bits_required": 15,
+    "correct": {
+      "int8": {
+        "train": 1073,
+        "calibration": 346,
+        "test": 345
+      },
+      "int4": {
+        "train": 1072,
+        "calibration": 346,
+        "test": 341
+      },
+      "w8a5": {
+        "train": 1073,
+        "calibration": 346,
+        "test": 345
+      }
+    },
+    "samples": {
+      "train": 1078,
+      "calibration": 359,
+      "test": 360
+    },
+    "test_accuracy_drop_vs_float_pp": {
+      "int8": 0.0,
+      "int4": 1.1111111111111112,
+      "w8a5": 0.0
+    },
+    "decision_agreement_with_int8": {
+      "train": 1078,
+      "calibration": 359,
+      "test": 360
+    },
+    "discordant_vs_int8": {
+      "train": {
+        "w8a5_right_int8_wrong": 0,
+        "int8_right_w8a5_wrong": 0
+      },
+      "calibration": {
+        "w8a5_right_int8_wrong": 0,
+        "int8_right_w8a5_wrong": 0
+      },
+      "test": {
+        "w8a5_right_int8_wrong": 0,
+        "int8_right_w8a5_wrong": 0
+      }
+    },
+    "float_test_correct": 345,
+    "float_and_w8a5_test_agreement": 360
+  },
+  "heldout_certification": {
+    "train": {
+      "samples": 1078,
+      "conditioned_adaptive": {
+        "certified": 1070,
+        "fallbacks": 8,
+        "fallback_fraction": 0.007421150278293154,
+        "mean_cycles": 398.74953617810763,
+        "worst_cycles": 1034
+      },
+      "compact_refine": {
+        "no_refinement": 456,
+        "refined": 622,
+        "refinement_fraction": 0.5769944341372912,
+        "exact_classes_histogram": [
+          456,
+          0,
+          213,
+          148,
+          127,
+          51,
+          42,
+          19,
+          19,
+          3,
+          0
+        ],
+        "mean_exact_classes": 2.038033395176252,
+        "mean_cycles": 326.02504638218926,
+        "worst_cycles": 560
+      }
+    },
+    "calibration": {
+      "samples": 359,
+      "conditioned_adaptive": {
+        "certified": 351,
+        "fallbacks": 8,
+        "fallback_fraction": 0.02228412256267409,
+        "mean_cycles": 408.26183844011143,
+        "worst_cycles": 1034
+      },
+      "compact_refine": {
+        "no_refinement": 134,
+        "refined": 225,
+        "refinement_fraction": 0.6267409470752089,
+        "exact_classes_histogram": [
+          134,
+          0,
+          81,
+          46,
+          33,
+          28,
+          14,
+          13,
+          5,
+          5,
+          0
+        ],
+        "mean_exact_classes": 2.317548746518106,
+        "mean_cycles": 335.7465181058496,
+        "worst_cycles": 560
+      }
+    },
+    "test": {
+      "samples": 360,
+      "conditioned_adaptive": {
+        "certified": 342,
+        "fallbacks": 18,
+        "fallback_fraction": 0.050000000000000044,
+        "mean_cycles": 426.0,
+        "worst_cycles": 1034
+      },
+      "compact_refine": {
+        "no_refinement": 124,
+        "refined": 236,
+        "refinement_fraction": 0.6555555555555556,
+        "exact_classes_histogram": [
+          124,
+          0,
+          87,
+          57,
+          29,
+          25,
+          14,
+          10,
+          8,
+          6,
+          0
+        ],
+        "mean_exact_classes": 2.3833333333333333,
+        "mean_cycles": 338.2055555555556,
+        "worst_cycles": 560
+      }
+    }
+  },
+  "fixed_cycles_no_gaps": {
+    "int8x2_scorepipe": 394,
+    "int8x4_scorepipe": 234,
+    "w8a5x4_scorepipe": 234
+  },
+  "scope": [
+    "Test images were used before, for reporting fixed-model accuracy, but never to design or tune either certificate.",
+    "The INT8 clipping fraction was selected on calibration in the original export and is reused unchanged.",
+    "n=360: one image is 0.28 percentage points."
+  ],
+  "source_sha256": {
+    "rtl/digits_model_rom.v": "341e18b39b3116beda1583d5867ecbedf688abe9ddd64e58b7663498d1c250fd",
+    "model/digits/metadata.json": "39d577de13c3ac5257b056519d0a8df922eb77fe9f384ada60afaef9973dd64b",
+    "model/digits/floating_model.json": "10e63097c4fabb3b08e7843ada972461fab2817c73912e9e06227cb608d4a626",
+    "model/certification.py": "6f2a138f5786de4f1f6a38ff34f7651eb00256d2b4e11fe5268a543cbfddc129",
+    "scripts/screen_compact_refinement.py": "38d7a1d235edb76657e0553d6ace9e3ec0f26e9feaec5649ecc57366740ac044",
+    "scripts/study_w8a5_heldout.py": "380d09f9493907bac18d74530577247892a129e0fbb47ed6f81694101143266e"
+  },
+  "fixture_sha256": {
+    "model/w8a5/labels.hex": "deaad629810236eaa8bd72cc08a94a515a071f4f5360e6585d34aeb171c5a795",
+    "model/w8a5/predictions.hex": "6415326b2ac5d2a008ca17ca6bc4ebc07e1af73db6ab6272606780569b2ce626",
+    "model/w8a5/raw_pixels.hex": "60765d5a08c8e61a2527c96a3a79c4b2e126d865a22394bd6057af3f63be7187",
+    "model/w8a5/scores.hex": "2d39777880111a7ce6278b1b55316cdc287db90ea50a005c0373c081c1f43400",
+    "rtl/digits_bias_w8a5.v": "e851da0504daacd7cf201e51831a18cb5888583496df29c2c5a1fb46b2183b7a"
+  }
+}

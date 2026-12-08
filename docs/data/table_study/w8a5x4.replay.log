@@ -1,0 +1,2 @@
+PASS w8a5: 1797 frames; decisions, cycles, gaps, reset, stalls, invalid inputs; internal scores in RTL builds
+- tests/tb_w8a5.v:129: Verilog $finish

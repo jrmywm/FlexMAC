@@ -18,7 +18,17 @@ area/latency tradeoffs. The adaptive designs preserve INT8 decisions, but their
 checking, model-storage and control costs outweigh their computational savings
 against a strong parallel INT8 control.
 
-The latest [compact-refinement study](docs/compact_refinement.md) adds a useful
+The latest [table-cost, W8A5 and held-out study](docs/table_study.md) finds
+that the digits inputs have only 17 levels, so an exact 5-bit activation with the
+frozen INT8 weights (W8A5) matches every INT8 decision on all 1,797 images. Its
+four-lane engine is **10.0% smaller and 3.8% faster than four-lane INT8**
+(32,290 vs 35,892 um2; 2.779 vs 2.888 us), verified by gate replay of all images.
+Excluding all constant tables, the adaptive engine's remaining logic is still
+2.1x four-lane INT8, so the adaptive conclusions are not an artifact of building
+tables as logic. On the 360 held-out test images, adaptive fallback rises to 5.0%
+(2.2% on calibration).
+
+The [compact-refinement study](docs/compact_refinement.md) adds a useful
 four-lane INT8 implementation: **2.888 us versus 4.386 us for two lanes, about
 34% lower latency for 17% more cell area** in the same run. It passes full RTL
 score replay and mapped functional checks. A compact adaptive candidate also

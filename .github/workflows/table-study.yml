@@ -1,0 +1,57 @@
+name: Table cost, W8A5 and held-out study
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'rtl/flexmac_w8a5x4_scorepipe.v'
+      - 'rtl/digits_bias_w8a5.v'
+      - 'tests/tb_w8a5.v'
+      - 'tests/test_w8a5.py'
+      - 'scripts/study_w8a5_heldout.py'
+      - 'scripts/check_w8a5_heldout.py'
+      - 'scripts/map_table_study.py'
+      - '.github/workflows/table-study.yml'
+permissions:
+  contents: read
+jobs:
+  study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r model/requirements.txt
+      - run: bash scripts/install_ci_tools.sh timing
+      - run: bash scripts/install_ci_tools.sh replay
+      - uses: actions/cache/restore@v4
+        id: tools
+        with:
+          path: .tools
+          key: flexmac-timing-ubuntu24-${{ hashFiles('eda/toolchain.json', 'scripts/build_timing_tools.sh') }}-v1
+      - if: steps.tools.outputs.cache-hit != 'true'
+        run: bash scripts/build_timing_tools.sh
+      - run: python -m unittest discover -s tests -v
+      - name: W8A5 RTL, negative control and held-out replay of frozen engines
+        run: python scripts/check_w8a5_heldout.py
+      - name: Committed study outputs are reproduced exactly
+        run: git diff --exit-code -- model/w8a5 rtl/digits_bias_w8a5.v docs/data/w8a5_heldout
+      - name: Full and table-external mapping, timing and W8A5 gate replay
+        run: python scripts/map_table_study.py
+        env:
+          STA: ${{ github.workspace }}/.tools/OpenSTA/build/sta
+      - if: always()
+        run: git bundle create build/table-source.bundle HEAD
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: table-study-evidence
+          path: |
+            build/table_study/
+            build/w8a5/
+            build/heldout/**/*.csv
+            build/heldout/**/*.log
+            build/table-source.bundle

@@ -31,6 +31,12 @@ jobs:
         run: bash scripts/check_adaptive.sh
       - name: Score-pipelined INT8 scores, class tags, reset and latency
         run: bash scripts/check_scorepipe.sh
+      - name: W8A5 four-lane RTL on all 1,797 committed fixture images
+        run: |
+          mkdir -p build/w8a5
+          iverilog -g2012 -s tb_w8a5 -Ptb_w8a5.FIRST=0 -Ptb_w8a5.COUNT=1797 -o build/w8a5/all.vvp \
+            rtl/digits_model_rom.v rtl/digits_bias_w8a5.v rtl/flexmac_w8a5x4_scorepipe.v tests/tb_w8a5.v
+          vvp build/w8a5/all.vvp +report=build/w8a5/all.csv | tee build/w8a5_all.log
       - name: Generic synthesis of cores and engines
         run: python scripts/check_synthesis.py
       - name: Record tool versions and source history

@@ -1,0 +1,707 @@
+{
+  "status": "complete",
+  "source_commit": "e020f84f4cf5bba6dd436dbbc6500de60b2cc2e9",
+  "scope": "pre-layout, typical corner, ideal clock and wires; external variants are area/timing models of the logic outside the constant tables, not functional designs; no power claim",
+  "storage": {
+    "int8_weights": {
+      "entries": 640,
+      "bits_per_entry": 8,
+      "bits": 5120
+    },
+    "int4_weights": {
+      "entries": 640,
+      "bits_per_entry": 4,
+      "bits": 2560
+    },
+    "int8_bias": {
+      "entries": 10,
+      "bits_per_entry": 16,
+      "bits": 160
+    },
+    "int4_bias": {
+      "entries": 10,
+      "bits_per_entry": 8,
+      "bits": 80
+    },
+    "w8a5_bias": {
+      "entries": 10,
+      "bits_per_entry": 12,
+      "bits": 120
+    },
+    "thresholds": {
+      "entries": 90,
+      "bits_per_entry": 9,
+      "bits": 810
+    },
+    "residual_ranges": {
+      "entries": 9600,
+      "bits_per_entry": 26,
+      "bits": 249600
+    },
+    "residual_bias": {
+      "entries": 10,
+      "bits_per_entry": 9,
+      "bits": 90
+    }
+  },
+  "flop_cell": "sky130_fd_sc_hd__dfxtp_1",
+  "flop_area_um2": 20.0192,
+  "yosys_version": "Yosys 0.33 (git sha1 2584903a060)",
+  "verilator_version": "Verilator 5.020 2024-01-01 rev (Debian 5.020-1)",
+  "sta_binary_sha256": "6536b82a6c1b9a23ab7ead1d966f6e7fcd6332300069edb24548565be5eee629",
+  "library_sha256": "210e56be3a3a0907b5241a34d277f664cf4b4d91dcb49a27ff813df4406a5889",
+  "config": {
+    "opensta_repository": "https://github.com/parallaxsw/OpenSTA.git",
+    "opensta_commit": "b99a8e528de098e4e06dbb6a0bb5423d6ada2f51",
+    "cudd_repository": "https://github.com/cuddorg/cudd.git",
+    "cudd_commit": "f54f533303640afd5dbe47a05ebeabb3066f2a25",
+    "library_path": ".tools/OpenSTA/examples/sky130hd_tt.lib.gz",
+    "library_sha256": "210e56be3a3a0907b5241a34d277f664cf4b4d91dcb49a27ff813df4406a5889",
+    "library_name": "sky130_fd_sc_hd__tt_025C_1v80",
+    "corner": "typical, 25 C, 1.80 V",
+    "mapping_target_ns": 10.0,
+    "period_resolution_ns": 0.05,
+    "io_max_fraction": 0.2,
+    "io_min_ns": 0.0,
+    "setup_uncertainty_ns": 0.1,
+    "clock_transition_ns": 0.1,
+    "hold_uncertainty_ns": 0.0,
+    "input_driving_cell": "sky130_fd_sc_hd__buf_2",
+    "input_driving_pin": "X",
+    "output_load_ff": 10.0,
+    "output_load_pf": 0.01,
+    "wire_model": "ideal wires; Liberty wire-load models and defaults removed",
+    "clock_model": "ideal clock; no clock tree, routing or extracted parasitics"
+  },
+  "source_sha256": {
+    "rtl/digits_model_rom.v": "341e18b39b3116beda1583d5867ecbedf688abe9ddd64e58b7663498d1c250fd",
+    "rtl/digits_pixel_quantizer.v": "74ce9a081fae5317ab4895706b5fe8a253149333c043d7af56336d15f2f1c470",
+    "rtl/flexmac_baselines.v": "5c29051159fc4aaef2c419e6c192f3bf00c06970856423f672b2dc8e8156d58f",
+    "rtl/flexmac_int8x2.v": "44ae80577e11283e1524d455492ad95ff6b2784360c1f02e2ad2612983bd8119",
+    "rtl/flexmac_int8x2_scorepipe.v": "904b6a038c9f79e6b1a487251458a59f9d6483db50361fd78e52b9fd8a9dcf2d",
+    "rtl/flexmac_int8x4_scorepipe.v": "ad7cea34e5a04d498eaeba27dbab7dbaf46c1d809bafec5bce8f84bc661f5eb3",
+    "rtl/digits_bias_w8a5.v": "e851da0504daacd7cf201e51831a18cb5888583496df29c2c5a1fb46b2183b7a",
+    "rtl/flexmac_w8a5x4_scorepipe.v": "af83b7cb12031a969c7db341a382699e9bb555a5e33dc688c89583f299d5f245",
+    "rtl/flexmac_product.v": "e2fbd188205d8955693620f2d98518738308b1a062d975120cb0bac61667b127",
+    "rtl/digits_agreement_bounds.v": "6e5e2b74ab417112bc2fbea69fc83b708e288fc70fa8afa3afaf557f323a8730",
+    "rtl/flexmac_compact_refine.v": "a8444dc95e9100fd584fdda31da7d66b7b7105b543d1ab0469a4c5abf04f4ac9",
+    "rtl/digits_residual_rom.v": "9d050372f78d3b15f0139153d5d3719046afddaa346eb1fea12fcd374c00e49c",
+    "rtl/flexmac_adaptive.v": "8bd3b7725ef7b3ebb5bd9f52a7c64371e936ffaf2b90d863107cd9c76074109d",
+    "tests/tb_w8a5.v": "b0abae71d6dbd4488b630c733418686e765ed132eb99e0f11e90bda6dc3ee46f",
+    "scripts/map_table_study.py": "fcc20aa579740d3d1fa293da51224eddb967d153c6ee052272c7d75d143368de"
+  },
+  "rows": [
+    {
+      "design": "int8x2",
+      "top": "flexmac_int8x2_scorepipe",
+      "params": {},
+      "full": {
+        "design": "int8x2",
+        "params": {},
+        "netlist": "build/table_study/map/int8x2.v",
+        "netlist_sha256": "75cbdb1670820b67cc9ba02822a81a31a7365cda8b449d3d3871ca28d84fd9e2",
+        "mapped_cells": 3407,
+        "area_um2": 30613.1104,
+        "sequential_area_um2": 8928.5632,
+        "combinational_area_um2": 21684.5472,
+        "sequential_cells": 446,
+        "mapping_target_met": false,
+        "setup_period_fail_ns": 11.09375,
+        "setup_period_pass_ns": 11.1328125,
+        "setup_wns_at_pass_ns": 0.037613,
+        "hold_wns_at_pass_ns": 0.115968,
+        "electrical_violations_at_pass": 0,
+        "critical_groups_at_pass": {
+          "reg2reg": {
+            "slack_ns": 0.037613,
+            "startpoint": "_6357_/Q",
+            "endpoint": "_5969_/D"
+          },
+          "in2reg": {
+            "slack_ns": 7.368952,
+            "startpoint": "pixel_valid",
+            "endpoint": "_6256_/D"
+          },
+          "reg2out": {
+            "slack_ns": 7.953293,
+            "startpoint": "_5918_/Q",
+            "endpoint": "pixel_ready"
+          },
+          "in2out": {
+            "slack_ns": 5.595524,
+            "startpoint": "rst",
+            "endpoint": "pixel_ready"
+          }
+        },
+        "mean_latency_calibration_ns": 4386.328125,
+        "mean_latency_test_ns": 4386.328125
+      },
+      "external": {
+        "design": "int8x2_external",
+        "netlist": "build/table_study/map/int8x2_external.v",
+        "netlist_sha256": "91d1c5bd3f248c0b56a0bb91ca1d8d02244c8d2a0e62da7c20fff2ca2490bccc",
+        "mapped_cells": 2439,
+        "area_um2": 25052.7776,
+        "sequential_area_um2": 8928.5632,
+        "table_port_bits": 110,
+        "table_ports": {
+          "high_weights__weight_address": 10,
+          "weights__bias": 32,
+          "weights__weight_address": 10,
+          "weights__bias_class": 4,
+          "weights__weight": 8,
+          "high_weights__mode4": 1,
+          "high_weights__weight": 8,
+          "weights__mode4": 1,
+          "high_weights__bias": 32,
+          "high_weights__bias_class": 4
+        },
+        "mapping_target_met": false,
+        "setup_period_fail_ns": 10.546875,
+        "setup_period_pass_ns": 10.5859375,
+        "setup_wns_at_pass_ns": 0.01733,
+        "hold_wns_at_pass_ns": 0.100253,
+        "electrical_violations_at_pass": 0,
+        "critical_groups_at_pass": {
+          "reg2reg": {
+            "slack_ns": 0.01733,
+            "startpoint": "_4417_/Q",
+            "endpoint": "_4085_/D"
+          },
+          "in2reg": {
+            "slack_ns": 0.652737,
+            "startpoint": "high_weights__weight[2]",
+            "endpoint": "_4085_/D"
+          },
+          "reg2out": {
+            "slack_ns": 7.085356,
+            "startpoint": "_4046_/Q",
+            "endpoint": "weights__bias_class[3]"
+          },
+          "in2out": {
+            "slack_ns": 5.544651,
+            "startpoint": "rst",
+            "endpoint": "result_error"
+          }
+        },
+        "mean_latency_calibration_ns": 4170.859375,
+        "mean_latency_test_ns": 4170.859375
+      },
+      "storage_tables": [
+        "int8_weights",
+        "int8_bias"
+      ],
+      "stored_bits": 5280,
+      "flop_storage_lower_bound_um2": 105701.376,
+      "table_logic_area_um2": 5560.3328,
+      "mean_cycles_calibration": 394,
+      "mean_cycles_test": 394,
+      "archived": {
+        "source": "docs/data/compact_refinement/results.json",
+        "area_um2": 30613.1104,
+        "netlist_sha256": "75cbdb1670820b67cc9ba02822a81a31a7365cda8b449d3d3871ca28d84fd9e2",
+        "setup_period_pass_ns": 11.1328125,
+        "netlist_identical": true
+      }
+    },
+    {
+      "design": "int8x4",
+      "top": "flexmac_int8x4_scorepipe",
+      "params": {},
+      "full": {
+        "design": "int8x4",
+        "params": {},
+        "netlist": "build/table_study/map/int8x4.v",
+        "netlist_sha256": "c8bb32f729d3677bd9827512e558c7000bb7a49d966faef92b0d29d9fdec420f",
+        "mapped_cells": 4099,
+        "area_um2": 35891.9232,
+        "sequential_area_um2": 8808.448,
+        "combinational_area_um2": 27083.475199999997,
+        "sequential_cells": 440,
+        "mapping_target_met": false,
+        "setup_period_fail_ns": 12.3046875,
+        "setup_period_pass_ns": 12.34375,
+        "setup_wns_at_pass_ns": 0.028973,
+        "hold_wns_at_pass_ns": 0.139107,
+        "electrical_violations_at_pass": 0,
+        "critical_groups_at_pass": {
+          "reg2reg": {
+            "slack_ns": 0.028973,
+            "startpoint": "_7317_/Q",
+            "endpoint": "_7361_/D"
+          },
+          "in2reg": {
+            "slack_ns": 8.276526,
+            "startpoint": "rst",
+            "endpoint": "_7591_/D"
+          },
+          "reg2out": {
+            "slack_ns": 8.626849,
+            "startpoint": "_7314_/Q",
+            "endpoint": "pixel_ready"
+          },
+          "in2out": {
+            "slack_ns": 6.661159,
+            "startpoint": "rst",
+            "endpoint": "result_class[0]"
+          }
+        },
+        "mean_latency_calibration_ns": 2888.4375,
+        "mean_latency_test_ns": 2888.4375
+      },
+      "external": {
+        "design": "int8x4_external",
+        "netlist": "build/table_study/map/int8x4_external.v",
+        "netlist_sha256": "131e280489578a098a8c40122c6f3d2e5fb597b2271d08485dd4123754604ef9",
+        "mapped_cells": 3417,
+        "area_um2": 31179.904000000002,
+        "sequential_area_um2": 8808.448,
+        "table_port_bits": 220,
+        "table_ports": {
+          "lanes[3].rom__bias_class": 4,
+          "lanes[2].rom__bias_class": 4,
+          "lanes[2].rom__bias": 32,
+          "lanes[1].rom__mode4": 1,
+          "lanes[2].rom__weight_address": 10,
+          "lanes[0].rom__weight": 8,
+          "lanes[1].rom__weight": 8,
+          "lanes[3].rom__weight_address": 10,
+          "lanes[3].rom__mode4": 1,
+          "lanes[0].rom__bias_class": 4,
+          "lanes[0].rom__bias": 32,
+          "lanes[3].rom__bias": 32,
+          "lanes[2].rom__weight": 8,
+          "lanes[2].rom__mode4": 1,
+          "lanes[3].rom__weight": 8,
+          "lanes[1].rom__bias": 32,
+          "lanes[0].rom__weight_address": 10,
+          "lanes[1].rom__bias_class": 4,
+          "lanes[1].rom__weight_address": 10,
+          "lanes[0].rom__mode4": 1
+        },
+        "mapping_target_met": false,
+        "setup_period_fail_ns": 11.1328125,
+        "setup_period_pass_ns": 11.171875,
+        "setup_wns_at_pass_ns": 0.014634,
+        "hold_wns_at_pass_ns": 0.139565,
+        "electrical_violations_at_pass": 0,
+        "critical_groups_at_pass": {
+          "reg2reg": {
+            "slack_ns": 0.014634,
+            "startpoint": "_5954_/Q",
+            "endpoint": "_5997_/D"
+          },
+          "in2reg": {
+            "slack_ns": 0.178366,
+            "startpoint": "lanes[2].rom__weight[2]",
+            "endpoint": "_5997_/D"
+          },
+          "reg2out": {
+            "slack_ns": 7.072409,
+            "startpoint": "_5958_/Q",
+            "endpoint": "lanes[0].rom__bias_class[3]"
+          },
+          "in2out": {
+            "slack_ns": 5.948178,
+            "startpoint": "rst",
+            "endpoint": "result_class[0]"
+          }
+        },
+        "mean_latency_calibration_ns": 2614.21875,
+        "mean_latency_test_ns": 2614.21875
+      },
+      "storage_tables": [
+        "int8_weights",
+        "int8_bias"
+      ],
+      "stored_bits": 5280,
+      "flop_storage_lower_bound_um2": 105701.376,
+      "table_logic_area_um2": 4712.019199999995,
+      "mean_cycles_calibration": 234,
+      "mean_cycles_test": 234,
+      "archived": {
+        "source": "docs/data/compact_refinement/results.json",
+        "area_um2": 35891.9232,
+        "netlist_sha256": "c8bb32f729d3677bd9827512e558c7000bb7a49d966faef92b0d29d9fdec420f",
+        "setup_period_pass_ns": 12.34375,
+        "netlist_identical": true
+      }
+    },
+    {
+      "design": "w8a5x4",
+      "top": "flexmac_w8a5x4_scorepipe",
+      "params": {},
+      "full": {
+        "design": "w8a5x4",
+        "params": {},
+        "netlist": "build/table_study/map/w8a5x4.v",
+        "netlist_sha256": "97f1c74695147605a68f4e5217d305282851439b02b1175fef905bab6032d89a",
+        "mapped_cells": 3593,
+        "area_um2": 32289.7184,
+        "sequential_area_um2": 8808.448,
+        "combinational_area_um2": 23481.2704,
+        "sequential_cells": 440,
+        "mapping_target_met": false,
+        "setup_period_fail_ns": 11.8359375,
+        "setup_period_pass_ns": 11.875,
+        "setup_wns_at_pass_ns": 0.01866,
+        "hold_wns_at_pass_ns": 0.121675,
+        "electrical_violations_at_pass": 0,
+        "critical_groups_at_pass": {
+          "reg2reg": {
+            "slack_ns": 0.01866,
+            "startpoint": "_6309_/Q",
+            "endpoint": "_6413_/D"
+          },
+          "in2reg": {
+            "slack_ns": 7.651713,
+            "startpoint": "rst",
+            "endpoint": "_6544_/D"
+          },
+          "reg2out": {
+            "slack_ns": 8.270201,
+            "startpoint": "_6302_/Q",
+            "endpoint": "pixel_ready"
+          },
+          "in2out": {
+            "slack_ns": 6.404965,
+            "startpoint": "rst",
+            "endpoint": "result_class[0]"
+          }
+        },
+        "mean_latency_calibration_ns": 2778.75,
+        "mean_latency_test_ns": 2778.75
+      },
+      "external": {
+        "design": "w8a5x4_external",
+        "netlist": "build/table_study/map/w8a5x4_external.v",
+        "netlist_sha256": "a6cad51f30415a29b7104e5d0335cecd5ddef62607a66cfe9ab4f9852e9ba00c",
+        "mapped_cells": 2831,
+        "area_um2": 27805.4176,
+        "sequential_area_um2": 8808.448,
+        "table_port_bits": 256,
+        "table_ports": {
+          "lanes[3].rom__bias": 32,
+          "lanes[3].rom__weight_address": 10,
+          "lanes[2].rom__mode4": 1,
+          "lanes[1].rom__bias_class": 4,
+          "lanes[1].rom__weight": 8,
+          "lanes[1].rom__weight_address": 10,
+          "lanes[2].rom__bias": 32,
+          "lanes[0].rom__mode4": 1,
+          "lanes[1].rom__mode4": 1,
+          "lanes[3].rom__mode4": 1,
+          "lanes[3].rom__bias_class": 4,
+          "lanes[2].rom__weight": 8,
+          "lanes[1].rom__bias": 32,
+          "biases__bias": 32,
+          "biases__class_index": 4,
+          "lanes[2].rom__weight_address": 10,
+          "lanes[3].rom__weight": 8,
+          "lanes[2].rom__bias_class": 4,
+          "lanes[0].rom__bias": 32,
+          "lanes[0].rom__weight": 8,
+          "lanes[0].rom__bias_class": 4,
+          "lanes[0].rom__weight_address": 10
+        },
+        "mapping_target_met": false,
+        "setup_period_fail_ns": 12.890625,
+        "setup_period_pass_ns": 12.9296875,
+        "setup_wns_at_pass_ns": 0.009432,
+        "hold_wns_at_pass_ns": 0.101916,
+        "electrical_violations_at_pass": 0,
+        "critical_groups_at_pass": {
+          "reg2reg": {
+            "slack_ns": 0.972816,
+            "startpoint": "_5051_/Q",
+            "endpoint": "_5092_/D"
+          },
+          "in2reg": {
+            "slack_ns": 0.009432,
+            "startpoint": "lanes[2].rom__weight[0]",
+            "endpoint": "_5092_/D"
+          },
+          "reg2out": {
+            "slack_ns": 8.843754,
+            "startpoint": "_5057_/Q",
+            "endpoint": "biases__class_index[3]"
+          },
+          "in2out": {
+            "slack_ns": 6.87904,
+            "startpoint": "rst",
+            "endpoint": "result_error"
+          }
+        },
+        "mean_latency_calibration_ns": 3025.546875,
+        "mean_latency_test_ns": 3025.546875
+      },
+      "storage_tables": [
+        "int8_weights",
+        "w8a5_bias"
+      ],
+      "stored_bits": 5240,
+      "flop_storage_lower_bound_um2": 104900.60800000001,
+      "table_logic_area_um2": 4484.300800000001,
+      "mean_cycles_calibration": 234,
+      "mean_cycles_test": 234,
+      "gate_replay": {
+        "compiled_replay_frames": 1797,
+        "four_state_frames": 359,
+        "compiled_replay_sha256": "82b6a5764b2479475a7273d36491e567a7faf64d84607dd67064a86dd8c3ebbd",
+        "four_state_sha256": "6916c684ec2ca3fbc598979eefdefc8f9fea0d8277abf281cb7495f3ff5933e8",
+        "gate_model_sha256": "3959722eb039ad81009599e19abee2d22362d22b3caa29e553b2547ca72b5796"
+      }
+    },
+    {
+      "design": "compact",
+      "top": "flexmac_compact_refine",
+      "params": {},
+      "full": {
+        "design": "compact",
+        "params": {},
+        "netlist": "build/table_study/map/compact.v",
+        "netlist_sha256": "8d0d07eaaee1112775c3732eae59d2da400c1aee2057fe6c01b4a7ab28b47fdb",
+        "mapped_cells": 5618,
+        "area_um2": 46983.811200000004,
+        "sequential_area_um2": 11731.2512,
+        "combinational_area_um2": 35252.560000000005,
+        "sequential_cells": 586,
+        "mapping_target_met": false,
+        "setup_period_fail_ns": 11.40625,
+        "setup_period_pass_ns": 11.4453125,
+        "setup_wns_at_pass_ns": 0.000963,
+        "hold_wns_at_pass_ns": 0.139565,
+        "electrical_violations_at_pass": 0,
+        "critical_groups_at_pass": {
+          "reg2reg": {
+            "slack_ns": 0.000963,
+            "startpoint": "_10206_/Q",
+            "endpoint": "_10118_/D"
+          },
+          "in2reg": {
+            "slack_ns": 7.27368,
+            "startpoint": "rst",
+            "endpoint": "_10295_/D"
+          },
+          "reg2out": {
+            "slack_ns": 6.371402,
+            "startpoint": "_10206_/Q",
+            "endpoint": "result_fallback"
+          },
+          "in2out": {
+            "slack_ns": 6.056368,
+            "startpoint": "rst",
+            "endpoint": "result_error"
+          }
+        },
+        "mean_latency_calibration_ns": 3842.7238205083568,
+        "mean_latency_test_ns": 3870.868272569445
+      },
+      "external": {
+        "design": "compact_external",
+        "netlist": "build/table_study/map/compact_external.v",
+        "netlist_sha256": "3ef0252af846fe77eaffd3dd2850bef4b633f8762ae6fdbe3fb855565119b23d",
+        "mapped_cells": 4053,
+        "area_um2": 37669.8784,
+        "sequential_area_um2": 11731.2512,
+        "table_port_bits": 150,
+        "table_ports": {
+          "r1__weight_address": 10,
+          "r1__bias": 32,
+          "r0__weight": 8,
+          "r0__weight_address": 10,
+          "r0__bias_class": 4,
+          "bounds__threshold": 32,
+          "r1__bias_class": 4,
+          "r1__weight": 8,
+          "r1__mode4": 1,
+          "r0__mode4": 1,
+          "r0__bias": 32,
+          "bounds__winner": 4,
+          "bounds__competitor": 4
+        },
+        "mapping_target_met": false,
+        "setup_period_fail_ns": 11.25,
+        "setup_period_pass_ns": 11.2890625,
+        "setup_wns_at_pass_ns": 0.017678,
+        "hold_wns_at_pass_ns": 0.159344,
+        "electrical_violations_at_pass": 0,
+        "critical_groups_at_pass": {
+          "reg2reg": {
+            "slack_ns": 0.017678,
+            "startpoint": "_7033_/Q",
+            "endpoint": "_7086_/D"
+          },
+          "in2reg": {
+            "slack_ns": 0.558789,
+            "startpoint": "r1__weight[3]",
+            "endpoint": "_7086_/D"
+          },
+          "reg2out": {
+            "slack_ns": 5.014923,
+            "startpoint": "_7174_/Q",
+            "endpoint": "r0__weight_address[6]"
+          },
+          "in2out": {
+            "slack_ns": 5.986828,
+            "startpoint": "rst",
+            "endpoint": "result_error"
+          }
+        },
+        "mean_latency_calibration_ns": 3790.2634270543176,
+        "mean_latency_test_ns": 3818.023654513889
+      },
+      "storage_tables": [
+        "int8_weights",
+        "int4_weights",
+        "int8_bias",
+        "int4_bias",
+        "thresholds"
+      ],
+      "stored_bits": 8730,
+      "flop_storage_lower_bound_um2": 174767.616,
+      "table_logic_area_um2": 9313.932800000002,
+      "mean_cycles_calibration": 335.7465181058496,
+      "mean_cycles_test": 338.2055555555556,
+      "archived": {
+        "source": "docs/data/compact_refinement/results.json",
+        "area_um2": 46983.811200000004,
+        "netlist_sha256": "8d0d07eaaee1112775c3732eae59d2da400c1aee2057fe6c01b4a7ab28b47fdb",
+        "setup_period_pass_ns": 11.4453125,
+        "netlist_identical": true
+      }
+    },
+    {
+      "design": "adaptive_shared",
+      "top": "flexmac_adaptive",
+      "params": {
+        "FORCE_INT8": 0,
+        "INT8_LANES": 1,
+        "PRODUCT_IMPL": 0
+      },
+      "full": {
+        "design": "adaptive_shared",
+        "params": {
+          "FORCE_INT8": 0,
+          "INT8_LANES": 1,
+          "PRODUCT_IMPL": 0
+        },
+        "netlist": "build/table_study/map/adaptive_shared.v",
+        "netlist_sha256": "d214f545da73fd5c10193625628d6e916c905368f095fb3d53e41a7166ce48a6",
+        "mapped_cells": 26830,
+        "area_um2": 167946.0736,
+        "sequential_area_um2": 22581.657600000002,
+        "combinational_area_um2": 145364.416,
+        "sequential_cells": 1128,
+        "mapping_target_met": false,
+        "setup_period_fail_ns": 16.9921875,
+        "setup_period_pass_ns": 17.03125,
+        "setup_wns_at_pass_ns": 0.00478,
+        "hold_wns_at_pass_ns": 0.15207,
+        "electrical_violations_at_pass": 0,
+        "critical_groups_at_pass": {
+          "reg2reg": {
+            "slack_ns": 0.00478,
+            "startpoint": "_52521_/Q",
+            "endpoint": "_51652_/D"
+          },
+          "in2reg": {
+            "slack_ns": 11.675444,
+            "startpoint": "rst",
+            "endpoint": "_51589_/D"
+          },
+          "reg2out": {
+            "slack_ns": 11.858101,
+            "startpoint": "_51402_/Q",
+            "endpoint": "result_class[0]"
+          },
+          "in2out": {
+            "slack_ns": 9.395544,
+            "startpoint": "rst",
+            "endpoint": "result_class[0]"
+          }
+        },
+        "mean_latency_calibration_ns": 6953.209435933148,
+        "mean_latency_test_ns": 7255.3125
+      },
+      "external": {
+        "design": "adaptive_shared_external",
+        "netlist": "build/table_study/map/adaptive_shared_external.v",
+        "netlist_sha256": "e7a3c64291090488bbb99fc56ff4b6c403a3326fb1d2a910af994113fdae2fda",
+        "mapped_cells": 6668,
+        "area_um2": 65357.6832,
+        "sequential_area_um2": 22581.657600000002,
+        "table_port_bits": 171,
+        "table_ports": {
+          "weights__bias": 32,
+          "genblk1.configurable_core.bounds_low__upper": 13,
+          "weights__weight": 8,
+          "genblk1.configurable_core.bounds_high__quantized_pixel": 4,
+          "genblk1.configurable_core.offsets__class_index": 4,
+          "weights__bias_class": 4,
+          "genblk1.configurable_core.bounds_low__feature_index": 6,
+          "genblk1.configurable_core.bounds_high__class_index": 4,
+          "weights__weight_address": 10,
+          "genblk1.configurable_core.bounds_low__lower": 13,
+          "genblk1.configurable_core.bounds_low__class_index": 4,
+          "genblk1.configurable_core.offsets__bias": 32,
+          "genblk1.configurable_core.bounds_high__upper": 13,
+          "weights__mode4": 1,
+          "genblk1.configurable_core.bounds_high__feature_index": 6,
+          "genblk1.configurable_core.bounds_high__lower": 13,
+          "genblk1.configurable_core.bounds_low__quantized_pixel": 4
+        },
+        "mapping_target_met": false,
+        "setup_period_fail_ns": 17.890625,
+        "setup_period_pass_ns": 17.9296875,
+        "setup_wns_at_pass_ns": 0.019849,
+        "hold_wns_at_pass_ns": 0.136516,
+        "electrical_violations_at_pass": 0,
+        "critical_groups_at_pass": {
+          "reg2reg": {
+            "slack_ns": 0.511564,
+            "startpoint": "_12137_/Q",
+            "endpoint": "_11879_/D"
+          },
+          "in2reg": {
+            "slack_ns": 0.019849,
+            "startpoint": "weights__weight[3]",
+            "endpoint": "_11879_/D"
+          },
+          "reg2out": {
+            "slack_ns": 10.95065,
+            "startpoint": "_12137_/Q",
+            "endpoint": "genblk1.configurable_core.bounds_high__quantized_pixel[1]"
+          },
+          "in2out": {
+            "slack_ns": 9.943199,
+            "startpoint": "rst",
+            "endpoint": "result_class[0]"
+          }
+        },
+        "mean_latency_calibration_ns": 7320.007181406685,
+        "mean_latency_test_ns": 7638.046875
+      },
+      "storage_tables": [
+        "int8_weights",
+        "int4_weights",
+        "int8_bias",
+        "int4_bias",
+        "residual_ranges",
+        "residual_bias"
+      ],
+      "stored_bits": 257610,
+      "flop_storage_lower_bound_um2": 5157146.112000001,
+      "table_logic_area_um2": 102588.3904,
+      "mean_cycles_calibration": 408.26183844011143,
+      "mean_cycles_test": 426.0,
+      "archived": {
+        "source": "docs/data/mapping/manifest.json",
+        "area_um2": 167946.0736,
+        "netlist_sha256": "d214f545da73fd5c10193625628d6e916c905368f095fb3d53e41a7166ce48a6",
+        "setup_period_pass_ns": 17.03125,
+        "netlist_identical": true
+      }
+    }
+  ]
+}
