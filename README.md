@@ -127,7 +127,10 @@ images per adaptive design, including every calibration fallback. Generic counts
 remain distinct from standard-cell area and timing. See the report for evidence
 and the limits of the replay coverage.
 
-Python 3.10+ is sufficient for the independent model:
+Python 3.10+ is sufficient for the independent model. The optional model
+export and agreement-study scripts use the pinned packages in
+`model/requirements.txt`; numpy 1.26.4 and scipy 1.13.1 publish no Python 3.13
+wheels, so use Python 3.12 for those, as CI does:
 
 ```text
 python -m unittest discover -s tests -v
