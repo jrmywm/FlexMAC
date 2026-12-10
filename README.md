@@ -153,6 +153,14 @@ fail its decision check. Stream tests include real 32-bit overflow in both
 directions. A missing tool produces BLOCKED, not a passing RTL result.
 `--generate-only` generates vectors without running simulation.
 
+**Formal equivalence.** The 8-bit shared product unit in
+`rtl/flexmac_product.v` is proved equal to a behavioral reference, in both
+modes, by Yosys SAT and ABC combinational equivalence, rather than only by
+exhaustive simulation. The [equivalence study](docs/multiplier_equivalence.md)
+records the scaling limits on this machine, and
+`scripts/check_equivalence.sh` reproduces the results with the OSS CAD Suite
+(`yosys`, `yosys-abc`) on PATH.
+
 CI runs on Ubuntu with lightweight open-source tools. Reports, source hashes,
 logs and a credential-free source bundle are uploaded as `flexmac-verification`.
 Build outputs are ignored under `build/`. No FPGA vendor suite is required.
