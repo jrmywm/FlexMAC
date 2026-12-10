@@ -11,6 +11,8 @@ and evaluation; configurable precision itself is an established technique.
 [edit the LaTeX source](docs/report/latex/main.tex), or
 [download the Overleaf-ready source ZIP](output/flexmac_latex_source.zip).
 
+![FlexMAC architecture: shared INT4/INT8 product unit, classifier datapath and adaptive INT4-to-INT8 path](docs/figures/architecture_overview.svg)
+
 ## Main finding
 
 For this frozen linear classifier, ordinary two-lane INT8 is a stronger design
@@ -90,6 +92,15 @@ Those historical generic counts do not establish physical area, timing or power.
 The later raw-input mapped study above provides area and timing estimates;
 power remains unmeasured.
 
+### One image through the two-lane INT8 engine
+
+A real Icarus Verilog trace of the winning two-lane INT8 design classifying one
+calibration image: the input handshake, both lanes' features and products, the
+accumulator, each class's score commit, and the result handshake (384 cycles).
+Rebuild it with `bash scripts/make_waveform.sh`.
+
+![Two-lane INT8 engine: real simulation waveform for one image](docs/figures/int8x2_waveform.svg)
+
 ## Precision-fallback investigation
 
 Complete fixed-INT8 and fixed-INT4 classifier baselines and a standalone
@@ -118,6 +129,8 @@ and generic logic here. The mapped study confirms its area and latency advantage
 under the stated library and timing assumptions.
 
 ## Run the checks
+
+![FlexMAC verification flow: Python arithmetic model, SAT and ABC equivalence, gate-level replay and negative controls](docs/figures/verification_flow.svg)
 
 The [library-mapped study](docs/mapped_study.md) now has a pinned SKY130/OpenSTA
 flow, direct setup-period searches, common-clock checks and mapped functional

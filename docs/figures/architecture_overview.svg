@@ -1,0 +1,242 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1530" viewBox="0 0 1400 1530" role="img" aria-labelledby="title description">
+  <title id="title">FlexMAC architecture overview</title>
+  <desc id="description">Three panels: (A) the shared 8-bit product unit with four 5x5 signed partial products and a mode4 select between the INT8 byte product and the INT4 pair sum; (B) the ten-class classifier engine from feature input through feature storage, product unit, accumulator, signed argmax and result class, with weight ROM and bias feeding in and valid/ready handshakes; (C) the adaptive path with an INT4 pass, residual bounds and an agreement certificate that either returns the class or reruns INT8, with a note on the two-lane INT8 baseline. Architecture view derived from RTL and docs; not a synthesized schematic.</desc>
+  <defs>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#137c79"/></marker>
+    <marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6c7d8d"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#172d42}
+      .title{font-size:35px;font-weight:700}
+      .sub{font-size:19px;fill:#526579}
+      .panel{font-size:14px;font-weight:700;letter-spacing:1px;fill:#1f4e79}
+      .h{font-size:18px;font-weight:700;fill:#1f4e79}
+      .s{font-size:14px;fill:#526579}
+      .xs{font-size:13px;fill:#526579}
+      .mb{font-family:Consolas,monospace;font-size:16px;font-weight:700}
+      .m{font-family:Consolas,monospace;font-size:15px}
+      .ms{font-family:Consolas,monospace;font-size:14px}
+      .mx{font-family:Consolas,monospace;font-size:13px}
+      .data{fill:none;stroke:#137c79;stroke-width:3;marker-end:url(#teal)}
+      .ctrl{fill:none;stroke:#6c7d8d;stroke-width:2;stroke-dasharray:6 5;marker-end:url(#gray)}
+      .box{fill:#fff;stroke:#9db5d0;stroke-width:1.5}
+      .pill{fill:#f6f8fa;stroke:#6c7d8d;stroke-width:1.2;stroke-dasharray:5 4}
+      .frame{fill:#f3f7fc;stroke:#9db5d0;stroke-width:1.5;stroke-dasharray:7 5}
+      .navy{fill:#1f4e79;stroke:#1f4e79;stroke-width:1.5}
+      .wh{fill:#fff}
+      .wh-s{fill:#e2edf8}
+    </style>
+  </defs>
+
+  <rect width="1400" height="1530" fill="#ffffff"/>
+  <text x="48" y="57" class="title">FlexMAC architecture overview</text>
+  <text x="48" y="91" class="sub">Shared INT4/INT8 product unit, linear classifier datapath, and adaptive INT4-to-INT8 path</text>
+  <rect x="1120" y="35" width="232" height="37" rx="18" fill="#eef3f7"/>
+  <text x="1236" y="59" text-anchor="middle" class="panel">RTL-DERIVED VIEW</text>
+
+  <!-- PANEL A: shared product unit -->
+  <rect x="40" y="120" width="1320" height="360" rx="18" class="frame"/>
+  <text x="64" y="150" class="panel">A · SHARED PRODUCT UNIT  (rtl/flexmac_product.v)</text>
+  <rect x="1100" y="134" width="240" height="28" rx="14" class="pill"/>
+  <text x="1220" y="153" text-anchor="middle" class="xs">mode4 select (1 = INT4, 0 = INT8)</text>
+
+  <rect x="64" y="207" width="160" height="62" rx="12" class="box"/>
+  <text x="84" y="235" class="mb">a[7:0]</text>
+  <text x="84" y="257" class="s">8-bit operand</text>
+  <rect x="64" y="371" width="160" height="62" rx="12" class="box"/>
+  <text x="84" y="399" class="mb">b[7:0]</text>
+  <text x="84" y="421" class="s">8-bit operand</text>
+
+  <path class="data" d="M224 238H252V204H280"/>
+  <path class="data" d="M224 238H252V272H280"/>
+  <path class="data" d="M224 402H252V368H280"/>
+  <path class="data" d="M224 402H252V436H280"/>
+
+  <rect x="280" y="176" width="220" height="56" rx="10" class="box"/>
+  <text x="298" y="198" class="mb">a_high</text>
+  <text x="298" y="220" class="s">signed, bits [7:4]</text>
+  <rect x="280" y="244" width="220" height="56" rx="10" class="box"/>
+  <text x="298" y="266" class="mb">a_low</text>
+  <text x="298" y="288" class="s">[3:0]; signed if mode4</text>
+  <rect x="280" y="340" width="220" height="56" rx="10" class="box"/>
+  <text x="298" y="362" class="mb">b_high</text>
+  <text x="298" y="384" class="s">signed, bits [7:4]</text>
+  <rect x="280" y="408" width="220" height="56" rx="10" class="box"/>
+  <text x="298" y="430" class="mb">b_low</text>
+  <text x="298" y="452" class="s">[3:0]; signed if mode4</text>
+
+  <path class="data" d="M500 320H556"/>
+
+  <rect x="556" y="196" width="356" height="242" rx="14" fill="#ffffff" stroke="#9db5d0" stroke-width="1.5"/>
+  <text x="572" y="218" class="panel">4 PARTIAL PRODUCTS (5x5 SIGNED)</text>
+
+  <rect x="570" y="226" width="160" height="96" rx="10" class="box"/>
+  <text x="582" y="252" class="mb">p_ll</text>
+  <text x="582" y="272" class="s">5x5 signed, 10-bit</text>
+  <text x="582" y="292" class="s">a_low × b_low</text>
+  <text x="582" y="310" class="s">used in both modes</text>
+
+  <rect x="738" y="226" width="160" height="96" rx="10" class="box"/>
+  <text x="750" y="252" class="mb">p_lh</text>
+  <text x="750" y="272" class="s">5x5 signed, 10-bit</text>
+  <text x="750" y="292" class="s">a_low × b_high</text>
+  <text x="750" y="310" class="s">zeroed when mode4</text>
+
+  <rect x="570" y="330" width="160" height="96" rx="10" class="box"/>
+  <text x="582" y="356" class="mb">p_hl</text>
+  <text x="582" y="376" class="s">5x5 signed, 10-bit</text>
+  <text x="582" y="396" class="s">a_high × b_low</text>
+  <text x="582" y="414" class="s">zeroed when mode4</text>
+
+  <rect x="738" y="330" width="160" height="96" rx="10" class="box"/>
+  <text x="750" y="356" class="mb">p_hh</text>
+  <text x="750" y="376" class="s">5x5 signed, 10-bit</text>
+  <text x="750" y="396" class="s">a_high × b_high</text>
+  <text x="750" y="414" class="s">used in both modes</text>
+
+  <path class="data" d="M912 318H926V248H940"/>
+
+  <rect x="940" y="186" width="380" height="124" rx="14" class="box"/>
+  <text x="960" y="210" class="panel">RECOMBINE (mode4 SELECT)</text>
+  <text x="960" y="236" class="ms">INT8: ll + (lh&lt;&lt;4) + (hl&lt;&lt;4) + (hh&lt;&lt;8)</text>
+  <text x="960" y="258" class="ms">INT4: ll + hh</text>
+  <text x="960" y="284" class="s">cross terms zeroed; two INT4 products summed</text>
+  <path class="ctrl" d="M1220 162V186"/>
+
+  <path class="data" d="M1130 310V340"/>
+  <rect x="940" y="340" width="380" height="72" rx="14" class="box"/>
+  <text x="960" y="368" class="h">PRODUCT OUTPUT</text>
+  <text x="960" y="396" class="m">product[15:0] signed 16-bit</text>
+
+  <!-- PANEL B: classifier engine -->
+  <rect x="40" y="505" width="1320" height="450" rx="18" class="frame"/>
+  <text x="64" y="537" class="panel">B · CLASSIFIER ENGINE  (rtl/flexmac_classifier.v)</text>
+  <rect x="1088" y="520" width="252" height="28" rx="14" class="pill"/>
+  <text x="1214" y="539" text-anchor="middle" class="xs">start_valid / start_ready</text>
+
+  <rect x="64" y="575" width="200" height="118" rx="14" class="box"/>
+  <text x="84" y="603" class="h">Feature input</text>
+  <text x="84" y="629" class="m">feature_data[7:0]</text>
+  <text x="84" y="651" class="s">host-quantized INT8</text>
+
+  <rect x="324" y="575" width="200" height="118" rx="14" class="box"/>
+  <text x="344" y="603" class="h">Feature storage</text>
+  <text x="344" y="629" class="m">features[0:63]</text>
+  <text x="344" y="651" class="s">8-bit; INT4 reads 0–31</text>
+
+  <rect x="584" y="575" width="200" height="118" rx="14" class="navy"/>
+  <text x="604" y="603" class="h wh">Product unit</text>
+  <text x="604" y="629" class="m wh">flexmac_product</text>
+  <text x="604" y="651" class="s wh-s">16-bit signed product</text>
+
+  <rect x="844" y="575" width="200" height="118" rx="14" class="box"/>
+  <text x="864" y="603" class="h">Accumulator</text>
+  <text x="864" y="629" class="m">signed [31:0]</text>
+  <text x="864" y="651" class="s">+= product each beat</text>
+
+  <rect x="1104" y="575" width="200" height="118" rx="14" class="box"/>
+  <text x="1124" y="603" class="h">Signed argmax</text>
+  <text x="1124" y="629" class="ms">best_class [3:0]</text>
+  <text x="1124" y="651" class="s">10 classes, strict &gt;</text>
+
+  <path class="data" d="M264 634H324"/>
+  <path class="data" d="M524 634H584"/>
+  <path class="data" d="M784 634H844"/>
+  <path class="data" d="M1044 634H1104"/>
+
+  <rect x="584" y="760" width="200" height="110" rx="14" class="box"/>
+  <text x="604" y="788" class="h">Weight ROM</text>
+  <text x="604" y="814" class="ms">digits_model_rom</text>
+  <text x="604" y="838" class="s">8-bit weight per beat</text>
+
+  <rect x="844" y="760" width="200" height="110" rx="14" class="box"/>
+  <text x="864" y="788" class="h">Bias</text>
+  <text x="864" y="814" class="ms">bias [31:0] signed</text>
+  <text x="864" y="838" class="s">per-class preload</text>
+
+  <rect x="1104" y="760" width="200" height="110" rx="14" class="box"/>
+  <text x="1124" y="788" class="h">Result class</text>
+  <text x="1124" y="814" class="ms">result_class [3:0]</text>
+  <text x="1124" y="838" class="s">+ result_score [31:0]</text>
+
+  <path class="data" d="M684 760V693"/>
+  <text x="692" y="732" class="xs">weight</text>
+  <path class="data" d="M944 760V693"/>
+  <text x="952" y="732" class="xs">preload</text>
+  <path class="data" d="M1204 693V760"/>
+
+  <rect x="64" y="710" width="214" height="26" rx="13" class="pill"/>
+  <text x="171" y="728" text-anchor="middle" class="xs">feature_valid / feature_ready</text>
+  <rect x="1104" y="882" width="214" height="26" rx="13" class="pill"/>
+  <text x="1211" y="900" text-anchor="middle" class="xs">result_valid / result_ready</text>
+
+  <text x="64" y="790" class="s">mode4, captured at start_valid:</text>
+  <text x="64" y="812" class="s">1 = INT4, indices 0–31</text>
+  <text x="64" y="834" class="s">0 = INT8, indices 0–63</text>
+
+  <text x="64" y="936" class="s">Input note: the 5-bit pixel quantizer (digits_pixel_quantizer) lives in flexmac_adaptive; this classifier takes host-quantized features. Ties keep the lowest class.</text>
+
+  <!-- PANEL C: adaptive path -->
+  <rect x="40" y="980" width="1320" height="435" rx="18" class="frame"/>
+  <text x="64" y="1012" class="panel">C · ADAPTIVE PATH  (rtl/flexmac_adaptive.v)</text>
+
+  <rect x="64" y="1045" width="190" height="110" rx="14" class="box"/>
+  <text x="84" y="1073" class="h">Pixel buffer</text>
+  <text x="84" y="1099" class="ms">pixel[4:0] × 64</text>
+  <text x="84" y="1121" class="s">raw, valid 0 to 16</text>
+
+  <rect x="334" y="1045" width="190" height="110" rx="14" class="box"/>
+  <text x="354" y="1073" class="h">Quantizer</text>
+  <text x="354" y="1099" class="s">INT8 + INT4 LUTs</text>
+  <text x="354" y="1121" class="s">exact, ties to even</text>
+
+  <rect x="604" y="1045" width="190" height="110" rx="14" class="box"/>
+  <text x="624" y="1073" class="h">INT4 pass</text>
+  <text x="624" y="1099" class="s">320 cycles</text>
+  <text x="624" y="1121" class="s">shared product unit</text>
+
+  <rect x="874" y="1045" width="190" height="110" rx="14" class="navy"/>
+  <text x="894" y="1073" class="h wh">Certificate</text>
+  <text x="894" y="1099" class="mx wh">lower[c] &gt; upper[j]</text>
+  <text x="894" y="1121" class="s wh-s">all j ≠ c</text>
+
+  <rect x="1144" y="1045" width="190" height="270" rx="14" class="box"/>
+  <text x="1164" y="1073" class="h">Output</text>
+  <text x="1164" y="1101" class="mx">result_class [3:0]</text>
+  <text x="1164" y="1131" class="mx">result_fallback</text>
+  <text x="1164" y="1161" class="mx">result_error</text>
+  <text x="1164" y="1200" class="s">class and flags only</text>
+  <text x="1164" y="1222" class="s">no score is exposed</text>
+
+  <rect x="604" y="1205" width="190" height="110" rx="14" class="box"/>
+  <text x="624" y="1233" class="h">Residual ROM</text>
+  <text x="624" y="1259" class="s">13-bit min/max ROM</text>
+  <text x="624" y="1281" class="s">2 lookups per cycle</text>
+
+  <rect x="874" y="1205" width="190" height="110" rx="14" class="box"/>
+  <text x="894" y="1233" class="h">INT8 rerun</text>
+  <text x="894" y="1259" class="s">640 cycles</text>
+  <text x="894" y="1281" class="s">fallback flag set</text>
+
+  <path class="data" d="M254 1100H334"/>
+  <path class="data" d="M524 1100H604"/>
+  <path class="data" d="M500 1155V1260H604"/>
+  <path class="data" d="M794 1100H874"/>
+  <path class="data" d="M794 1260H834V1122H874"/>
+  <path class="data" d="M1064 1100H1144"/>
+  <text x="1104" y="1092" text-anchor="middle" class="xs">certified</text>
+  <path class="data" d="M969 1155V1205"/>
+  <text x="978" y="1186" class="xs">not certified</text>
+  <path class="data" d="M1064 1260H1144"/>
+  <text x="1104" y="1252" text-anchor="middle" class="xs">fallback</text>
+  <path class="data" d="M164 1155V1338H969V1315"/>
+  <text x="184" y="1258" class="xs">raw pixels kept for rerun</text>
+
+  <rect x="64" y="1352" width="1272" height="52" rx="12" fill="#f6f8fa" stroke="#a1afbc" stroke-width="1.2"/>
+  <text x="84" y="1374" class="s" style="font-weight:700;fill:#172d42;font-size:15px">Optional comparison: two-lane INT8 baseline (flexmac_adaptive with FORCE_INT8=1, INT8_LANES=2; flexmac_int8x2.v)</text>
+  <text x="84" y="1395" class="s">Two INT8 products per beat: 384 cycles vs 408.26 for adaptive shared; mapped cell area 30,006 vs 167,946 µm² (pre-layout SKY130).</text>
+
+  <!-- footer -->
+  <line x1="48" y1="1445" x2="1352" y2="1445" stroke="#d9e2ea"/>
+  <text x="48" y="1473" class="s">Architecture view derived from rtl/flexmac_product.v, rtl/flexmac_classifier.v, rtl/flexmac_adaptive.v, rtl/flexmac_int8x2.v,</text>
+  <text x="48" y="1497" class="s">rtl/digits_model_rom.v, rtl/digits_pixel_quantizer.v, rtl/digits_residual_rom.v, docs/adaptive.md, docs/two_lane_int8.md, README.md; not a synthesized schematic.</text>
+</svg>
