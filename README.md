@@ -127,7 +127,10 @@ images per adaptive design, including every calibration fallback. Generic counts
 remain distinct from standard-cell area and timing. See the report for evidence
 and the limits of the replay coverage.
 
-Python 3.10+ is sufficient for the independent model:
+Python 3.10+ is sufficient for the independent model. The optional model
+export and agreement-study scripts use the pinned packages in
+`model/requirements.txt`; numpy 1.26.4 and scipy 1.13.1 publish no Python 3.13
+wheels, so use Python 3.12 for those, as CI does:
 
 ```text
 python -m unittest discover -s tests -v
@@ -149,6 +152,14 @@ implementations against the oracle, and requires a temporary INT4 sign bug to
 fail its decision check. Stream tests include real 32-bit overflow in both
 directions. A missing tool produces BLOCKED, not a passing RTL result.
 `--generate-only` generates vectors without running simulation.
+
+**Formal equivalence.** The 8-bit shared product unit in
+`rtl/flexmac_product.v` is proved equal to a behavioral reference, in both
+modes, by Yosys SAT and ABC combinational equivalence, rather than only by
+exhaustive simulation. The [equivalence study](docs/multiplier_equivalence.md)
+records the scaling limits on this machine, and
+`scripts/check_equivalence.sh` reproduces the results with the OSS CAD Suite
+(`yosys`, `yosys-abc`) on PATH.
 
 CI runs on Ubuntu with lightweight open-source tools. Reports, source hashes,
 logs and a credential-free source bundle are uploaded as `flexmac-verification`.

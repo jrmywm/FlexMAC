@@ -1,3 +1,4 @@
+# Pinned for reproducible model export; use Python 3.10-3.12 (no 3.13 wheels for numpy 1.26.4 or scipy 1.13.1).
 numpy==1.26.4
 scipy==1.13.1
 scikit-learn==1.5.2

@@ -153,7 +153,7 @@ a disposable environment:
 ```bash
 python -m venv build/model-env
 # Activate the environment using your shell's standard activation command.
-python -m pip install -r model/requirements.txt
+python -m pip install -r model/requirements.txt  # Python 3.10-3.12
 python scripts/export_digits.py
 python -m unittest discover -s tests -v
 ```
